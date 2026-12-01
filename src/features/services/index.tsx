@@ -1,148 +1,189 @@
 import { Link, useParams } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Flame } from "lucide-react";
+import { ArrowRight, Cpu, Flame, ShieldCheck, Wind, Zap, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { Screen } from "@/components/ui/Screen";
 import { BasicPage } from "@/features/common/BasicPage";
 import { ServiceLandingView } from "@/features/services/ServiceLanding";
+import { getServiceConfig, type ServiceSlug } from "@/features/services/service-data";
 import { truncateMeta } from "@/lib/seo/truncate";
-import {
-  ServicesMepfContractingSection,
-  ServicesMaintenanceSection,
-  ServicesProductsSupplySection,
-  ServicesWhySection,
-} from "@/features/services/HubSections";
-import {
-  getServiceConfig,
-  servicePages,
-  SERVICE_SLUGS,
-  type ServiceSlug,
-} from "@/features/services/service-data";
 
-function hubIconFor(slug: ServiceSlug): LucideIcon {
-  const cfg = servicePages[slug];
-  if (cfg.layout === "split") return cfg.icon;
-  return Flame;
-}
+type BuildingService = {
+  id: string;
+  title: string;
+  description: string;
+  scope: string[];
+  icon: LucideIcon;
+  quoteService: string;
+  detailSlug?: ServiceSlug;
+  detailLabel?: string;
+};
+
+const BUILDING_SERVICES: BuildingService[] = [
+  {
+    id: "mechanical-hvac-plumbing",
+    title: "Mechanical, HVAC & plumbing",
+    description: "Cooling, ventilation and plumbing systems designed around the building and the people who use it.",
+    scope: ["Air conditioning and ventilation", "Water supply, drainage and plumbing", "Installation, testing and commissioning"],
+    icon: Wind,
+    quoteService: "Mechanical, HVAC & plumbing",
+    detailSlug: "hvac",
+    detailLabel: "Explore HVAC",
+  },
+  {
+    id: "electrical-engineering",
+    title: "Electrical engineering",
+    description: "Electrical services coordinated with a facility’s equipment, operating requirements and other building systems.",
+    scope: ["Electrical design and installation", "Power distribution and lighting", "Testing and commissioning"],
+    icon: Zap,
+    quoteService: "electrical-engineering",
+    detailSlug: "electrical-engineering",
+    detailLabel: "Explore electrical services",
+  },
+  {
+    id: "fire-safety-systems",
+    title: "Fire detection, alarm & suppression",
+    description: "Fire systems for commercial, industrial and equipment-room environments, with the scope defined for each project.",
+    scope: ["Fire detection and alarm systems", "Beam detection and suppression systems", "Supply, installation and commissioning"],
+    icon: Flame,
+    quoteService: "fire-safety-systems",
+    detailSlug: "fire-safety-systems",
+    detailLabel: "Explore fire systems",
+  },
+  {
+    id: "security",
+    title: "CCTV & access control",
+    description: "Security systems that support site visibility and controlled access, coordinated with the wider engineering works.",
+    scope: ["CCTV system design and installation", "Access control systems", "Integration, testing and commissioning"],
+    icon: ShieldCheck,
+    quoteService: "security",
+  },
+];
+
+const linkClass = "inline-flex items-center gap-2 text-sm font-semibold text-blue underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue";
+const buttonClass = "inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue sm:w-auto";
 
 export function ServicesScreen() {
   return (
     <Screen>
       <Seo
-        title="Our services"
-        description="MEP, fire life-safety, electrical, and mechanical building services for Nigeria—code-aligned design and installation, coordinated delivery, and ISO 9001 quality with strong HSE practices."
+        title="Engineering services"
+        description="AMASPACE engineering services: HVAC, plumbing, electrical, fire detection and suppression, CCTV, access control, BMS with Siemens Desigo CC, and PLC/HMI automation."
       />
-      <section className="relative overflow-hidden bg-[#f4f7fa] py-12 md:py-20">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/80 to-transparent"
-          aria-hidden
-        />
-        <div className="container-site relative">
-          <motion.div
-            className="mx-auto max-w-3xl text-center"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange">Engineered excellence</p>
-            <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy md:text-5xl">Our services</h1>
-            <div className="mx-auto mt-5 h-1 w-12 rounded-full bg-orange" aria-hidden />
-            <p className="mt-5 text-base text-slate-600">
-              Comprehensive building services from design through maintenance. We deliver integrated MEP, fire safety,
-              security, and controls so your infrastructure stays reliable, compliant, and ready for operations.
-            </p>
-            <p className="mt-4 text-xs font-medium text-slate-500">
-              ISO 9001 quality · Multidisciplinary teams · Safety-led delivery
-            </p>
-          </motion.div>
+      <section className="border-b border-slate-200 bg-white py-12 md:py-20">
+        <div className="container-site">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">Engineering services</p>
+          <h1 className="mt-4 max-w-4xl font-heading text-4xl font-bold leading-tight tracking-tight text-navy md:text-5xl lg:text-6xl">Connected systems.<br />Considered engineering.</h1>
+          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-12">
+            <p className="max-w-2xl text-base leading-8 text-slate-600 md:text-lg lg:col-span-7">From building services to industrial controls, AMASPACE brings engineering design, supply, installation and commissioning together around your project.</p>
+            <div className="flex items-start lg:col-span-5 lg:justify-end">
+              <Link to="/request-quote" search={{ type: "services" }} className={buttonClass}>Discuss your project <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            </div>
+          </div>
+          <nav aria-label="Service sections" className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-slate-200 pt-5 text-sm font-medium text-navy">
+            <a href="#building-systems" className="underline-offset-4 hover:text-blue hover:underline">Building systems</a>
+            <a href="#specialist-solutions" className="underline-offset-4 hover:text-blue hover:underline">Specialist solutions</a>
+            <a href="#data-centre-mep" className="underline-offset-4 hover:text-blue hover:underline">Data centre MEP</a>
+          </nav>
         </div>
       </section>
 
-      <ServicesMepfContractingSection />
-
-      <section className="bg-[#f4f7fa] py-12 md:py-16">
+      <section id="building-systems" className="scroll-mt-32 bg-white py-12 md:py-20">
         <div className="container-site">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Service areas in detail
-          </p>
-          <h2 className="mt-2 text-center font-heading text-xl font-bold text-navy md:text-2xl">
-            MEP &amp; fire safety
-          </h2>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-slate-600">
-            Open a discipline to see scope, typical deliverables, and how we support your project team.
-          </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {SERVICE_SLUGS.map((slug, i) => {
-              const cfg = servicePages[slug];
-              const title = cfg.layout === "fire" ? cfg.title : cfg.sectionTitle;
-              const blurb = cfg.heroSub;
-              const Icon = hubIconFor(slug);
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">Building systems</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy md:text-4xl">The disciplines behind your facility.</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Engage us for a single discipline or a coordinated package of mechanical, electrical, fire and security services.</p>
+          </div>
+          <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:gap-x-16">
+            {BUILDING_SERVICES.map((service) => {
+              const Icon = service.icon;
               return (
-                <motion.div
-                  key={slug}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-32px" }}
-                  transition={{ duration: 0.4, delay: i * 0.07, ease: "easeOut" }}
-                >
-                  <Link
-                    to="/services/$serviceSlug"
-                    params={{ serviceSlug: slug }}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-orange/25 hover:shadow-card-hover"
-                  >
-                    <div className="flex items-start gap-4 p-6 pb-0">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy transition duration-300 group-hover:bg-orange/10 group-hover:text-orange">
-                        <Icon className="h-6 w-6" aria-hidden />
-                      </span>
-                      <div className="min-w-0 pt-0.5">
-                        <h2 className="font-heading text-lg font-bold leading-snug text-navy transition-colors group-hover:text-orange">
-                          {title}
-                        </h2>
-                      </div>
-                    </div>
-                    <p className="mt-3 flex-1 px-6 text-sm leading-relaxed text-slate-600 line-clamp-4">{blurb}</p>
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 px-6 py-4">
-                      <span className="text-sm font-semibold text-orange">View service</span>
-                      <ArrowRight
-                        className="h-4 w-4 text-orange transition group-hover:translate-x-0.5"
-                        aria-hidden
-                      />
-                    </div>
-                  </Link>
-                </motion.div>
+                <article key={service.id} id={service.id} className="scroll-mt-32 border-t border-slate-300 pt-7">
+                  <Icon className="h-7 w-7 text-blue" strokeWidth={1.5} aria-hidden />
+                  <h3 className="mt-5 font-heading text-xl font-bold text-navy md:text-2xl">{service.title}</h3>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600">{service.description}</p>
+                  <ul className="mt-5 space-y-2 text-sm leading-6 text-slate-700">
+                    {service.scope.map((scope) => <li key={scope} className="flex gap-3"><span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-blue" aria-hidden /><span>{scope}</span></li>)}
+                  </ul>
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                    {service.detailSlug && <Link to="/services/$serviceSlug" params={{ serviceSlug: service.detailSlug }} className={linkClass}>{service.detailLabel}<ArrowRight className="h-4 w-4" aria-hidden /></Link>}
+                    <Link to="/request-quote" search={{ type: "services", service: service.quoteService }} className={linkClass}>Request a quotation <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  </div>
+                </article>
               );
             })}
           </div>
-
-          <motion.div
-            className="mt-12 rounded-2xl border border-slate-200 border-l-4 border-l-orange bg-white p-6 shadow-card md:flex md:items-center md:justify-between md:gap-8 md:p-8"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-24px" }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-          >
-            <div className="text-center md:text-left">
-              <h3 className="font-heading text-lg font-bold text-navy">Product catalogue</h3>
-              <p className="mt-2 max-w-xl text-sm text-slate-600">
-                Browse fire detection and related equipment from our Sanity-backed catalogue.
-              </p>
-            </div>
-            <Link
-              to="/products"
-              className="cta-glow-primary mt-5 inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-hover md:mt-0 md:w-auto"
-            >
-              View products
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </motion.div>
         </div>
       </section>
 
-      <ServicesProductsSupplySection />
-      <ServicesMaintenanceSection />
-      <ServicesWhySection />
+      <section id="specialist-solutions" className="scroll-mt-32 border-y border-slate-200 bg-[#f5f7fa] py-12 md:py-20">
+        <div className="container-site">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">Specialist solutions</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy md:text-4xl">Controls, automation & critical environments.</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Specialist engineering shaped by practical installation and commissioning experience.</p>
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <article id="building-management-systems" className="flex scroll-mt-32 flex-col rounded-lg border border-slate-200 bg-white p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-blue">Building management systems</p>
+              <h3 className="mt-3 font-heading text-2xl font-bold text-navy">Siemens Desigo CC</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-600">Our project experience includes installing Siemens Desigo CC. We help define a BMS scope around the systems to be monitored and the way your facility team needs to operate them.</p>
+              <ul className="mt-5 space-y-2 text-sm leading-6 text-slate-700">
+                <li>Centralised monitoring and system integration requirements</li>
+                <li>Alarm, graphics and operator interface requirements</li>
+                <li>Installation and commissioning scope</li>
+              </ul>
+              <figure className="mt-6 grid grid-cols-[6rem_1fr] items-center gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <img src="/projects/bms-automation-cabinet.webp" alt="Building automation cabinet with rows of controls and wiring" className="h-24 w-24 rounded object-cover" loading="lazy" decoding="async" />
+                <figcaption className="text-xs leading-5 text-slate-600">Building automation cabinet from the AMASPACE project portfolio.</figcaption>
+              </figure>
+              <div className="mt-auto pt-7"><Link to="/request-quote" search={{ type: "services", service: "building-management-systems" }} className={linkClass}>Discuss your BMS requirements <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
+            </article>
+            <article id="automation" className="flex scroll-mt-32 flex-col rounded-lg border border-slate-200 bg-white p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-blue">Industrial automation</p>
+              <h3 className="mt-3 font-heading text-2xl font-bold text-navy">Siemens PLC & HMI</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-600">Programming and automation integration, supported by installation and commissioning experience on the British American Tobacco smart boiler project.</p>
+              <ul className="mt-5 space-y-2 text-sm leading-6 text-slate-700">
+                <li>Siemens PLC programming</li>
+                <li>HMI configuration and automation integration</li>
+                <li>Installation, testing and commissioning</li>
+              </ul>
+              <div className="mt-auto pt-7"><Link to="/request-quote" search={{ type: "services", service: "automation" }} className={linkClass}>Discuss an automation project <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
+            </article>
+            <article id="critical-environments" className="flex scroll-mt-32 flex-col rounded-lg border border-slate-200 bg-white p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-blue">Control & equipment rooms</p>
+              <h3 className="mt-3 font-heading text-2xl font-bold text-navy">Mission-critical environments</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-600">Spaces where a loss of cooling, power or fire protection can interrupt essential operations. Our control-room experience includes HVAC and precision cooling integration, alongside fire detection and suppression installation and commissioning.</p>
+              <p className="mt-4 border-l-2 border-blue pl-4 text-sm leading-7 text-slate-600">Relevant project experience: fire detection and suppression for the Anoh Gas Plant control room and field auxiliary room.</p>
+              <div className="mt-auto pt-7"><Link to="/request-quote" search={{ type: "services", service: "Control rooms, precision cooling & fire protection" }} className={linkClass}>Discuss a critical environment <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
+            </article>
+            <article id="data-centre-mep" className="flex scroll-mt-32 flex-col rounded-lg border border-slate-200 bg-white p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-blue">Developing specialist business area</p>
+              <h3 className="mt-3 font-heading text-2xl font-bold text-navy">Data centre MEP</h3>
+              <p className="mt-4 text-sm leading-7 text-slate-600">We are developing our data centre MEP offering from experience in rack-dense control rooms, equipment rooms, precision cooling, and fire detection and suppression.</p>
+              <p className="mt-4 text-sm leading-7 text-slate-600">Talk to us about cooling, electrical coordination, fire protection, and monitoring requirements so we can define a suitable engineering scope for your project.</p>
+              <div className="mt-auto pt-7"><Link to="/request-quote" search={{ type: "services", service: "data-centre-mep" }} className={linkClass}>Discuss data centre requirements <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 md:py-16">
+        <div className="container-site grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">Your next project</p>
+            <h2 className="mt-3 font-heading text-2xl font-bold text-navy md:text-3xl">Start with your scope.</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">Share your facility type, location and technical requirements. Include drawings or specifications in your email so we can discuss the services and products your project needs.</p>
+            <Link to="/request-quote" search={{ type: "services" }} className={`${buttonClass} mt-6`}>Request a quotation <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
+          <div className="border-t border-slate-300 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <Cpu className="h-7 w-7 text-blue" strokeWidth={1.5} aria-hidden />
+            <h2 className="mt-4 font-heading text-xl font-bold text-navy">Looking for engineering products?</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">Explore product categories, view equipment details and request pricing for your selected models and quantities.</p>
+            <Link to="/products" className={`${linkClass} mt-6`}>Browse products <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
     </Screen>
   );
 }

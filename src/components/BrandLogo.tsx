@@ -1,48 +1,37 @@
 import { useState } from "react";
 
-const LOGO_ICON = "/amaspace-logo-icon.jpeg";
-const LOGO_FULL = "/amaspace-logo-full.jpeg";
-
 type BrandLogoProps = {
-  /** `mark` = square icon; `full` = horizontal wordmark image */
   variant?: "mark" | "full";
-  /** Used only for the broken-image fallback on dark backgrounds (not applied to the JPEG — filters would wash it out). */
   invertOnDark?: boolean;
   className?: string;
 };
 
-export function BrandLogo({ variant = "mark", invertOnDark = false, className = "" }: BrandLogoProps) {
+export function BrandLogo({ variant = "full", invertOnDark = false, className = "" }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);
-  const src = variant === "full" ? LOGO_FULL : LOGO_ICON;
+  const src = variant === "mark"
+    ? "/amaspace-logo-icon.jpeg"
+    : invertOnDark ? "/brand/amaspace-dark.png" : "/brand/amaspace-light.png";
 
   if (failed) {
     return (
-      <span
-        className={`flex shrink-0 items-center justify-center rounded-md font-heading text-lg font-bold ${
-          invertOnDark
-            ? variant === "mark"
-              ? "h-9 w-9 bg-white/15 text-white"
-              : "h-8 min-w-[100px] bg-white/15 px-2 text-sm text-white"
-            : variant === "mark"
-              ? "h-9 w-9 bg-navy text-white"
-              : "h-8 min-w-[100px] bg-navy px-2 text-sm text-white"
-        } ${className}`}
-        aria-hidden
-      >
-        A
+      <span className={"inline-flex flex-col " + (invertOnDark ? "text-white " : "text-[#071b36] ") + className}>
+        <span className="text-2xl font-bold tracking-[0.08em]">AMASPACE</span>
+        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.2em]">Engineering Services</span>
       </span>
     );
   }
 
+  const size = variant === "mark"
+    ? "h-10 w-10"
+    : invertOnDark ? "h-auto w-[176px]" : "h-[72px] w-auto sm:h-[88px]";
+
   return (
     <img
       src={src}
-      alt=""
-      width={variant === "mark" ? 36 : 200}
-      height={variant === "mark" ? 36 : 48}
-      className={`shrink-0 object-contain ${
-        variant === "mark" ? "h-9 w-9 rounded-md bg-white" : "h-8 w-auto max-w-[200px] md:h-9"
-      } ${className}`}
+      alt="AMASPACE Engineering Services"
+      width={variant === "mark" ? 40 : 640}
+      height={variant === "mark" ? 40 : invertOnDark ? 399 : 401}
+      className={size + " shrink-0 object-contain " + className}
       onError={() => setFailed(true)}
     />
   );

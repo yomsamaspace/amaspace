@@ -2,19 +2,19 @@ import type { SiteContact } from "@/hooks/useSiteContact";
 import { DEFAULT_SITE_CONTACT, phoneToE164 } from "@/lib/contactDefaults";
 
 /**
- * Site-wide SEO copy aligned with Amaspace Corporate Profile (Nigeria, MEP, fire safety, ISO 9001).
+ * Site-wide identity: engineering services and technical product supply.
  * Update VITE_SITE_URL in .env for accurate canonical & Open Graph URLs in production.
  */
-export const SITE_NAME = "Amaspace";
+export const SITE_NAME = "AMASPACE";
 export const SITE_LEGAL_NAME = "Amaspace Building Service Company";
 
-export const DEFAULT_TITLE = `${SITE_NAME} | MEP, fire safety & building services in Nigeria`;
+export const DEFAULT_TITLE = `${SITE_NAME} | Engineering Services & Products`;
 
 export const DEFAULT_DESCRIPTION =
-  "Amaspace delivers electrical, mechanical, plumbing, fire safety, security, and project management for buildings and infrastructure across Nigeria—ISO 9001–aligned quality, seasoned engineers, and safe delivery on site.";
+  "AMASPACE provides engineering services and technical products for buildings, industrial facilities and critical infrastructure. Explore MEP, fire protection, security, building controls and automation, or request a product quotation.";
 
 export const DEFAULT_KEYWORDS =
-  "Amaspace, building services Nigeria, MEP Lagos, fire safety systems, electrical engineering Nigeria, HVAC Nigeria, plumbing commercial buildings, security systems, ELV, project management, ISO 9001, Lekki engineering";
+  "AMASPACE, engineering services Nigeria, engineering products, MEP Lagos, fire detection, fire suppression, HVAC, electrical engineering, Desigo CC, building management systems, PLC HMI automation, security systems";
 
 export const SITE_LOCALE = "en_NG";
 
@@ -77,7 +77,7 @@ export function getOrganizationJsonLd(contact?: SiteContact): Record<string, unk
   };
   if (url) {
     org.url = url;
-    org.logo = absoluteUrl("/amaspace-logo-icon.jpeg");
+    org.logo = absoluteUrl("/brand/amaspace-light.png");
   }
   return org;
 }

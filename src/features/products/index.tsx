@@ -302,8 +302,8 @@ export function ProductsScreen() {
   return (
     <Screen>
       <Seo
-        title="Fire safety & building products"
-        description="Browse fire detection, alarm, suppression, and building-system products for commercial and industrial projects in Nigeria—Sanity-backed catalogue with categories and technical listings."
+        title="Fire safety, building products & power solutions"
+        description="Browse fire safety, building systems, and backup and solar power products in Nigeria. Review technical details and request a quotation."
       />
       <section className="relative overflow-hidden bg-navy pb-20 pt-10 text-white md:pb-24 md:pt-14">
         <div
@@ -334,17 +334,23 @@ export function ProductsScreen() {
             </ol>
           </nav>
           <h1 className="mt-6 font-heading text-2xl font-extrabold uppercase tracking-wide text-white md:text-4xl lg:text-[2.5rem] lg:leading-tight">
-            Fire safety &amp; building products
+            Fire safety, building products &amp; power solutions
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 md:text-base">
-            Fire detection, alarm, and suppression products plus building-system components—specified for commercial and
-            industrial projects and aligned with recognised standards.
+            Fire detection, alarm and suppression products, building-system components, and backup and solar power systems.
           </p>
         </div>
       </section>
 
       <section className="bg-[#f4f7fa] pb-14 pt-0 md:pb-20">
         <div className="container-site relative z-10 -mt-14 md:-mt-16">
+          <Link to="/products/power-solutions" className="mb-6 flex min-h-11 flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm hover:border-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:px-7">
+            <span className="flex min-w-0 items-center gap-4">
+              <Zap className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />
+              <span><span className="block font-heading text-lg font-bold text-navy">Power Solutions</span><span className="block text-sm leading-6 text-slate-700">6 kVA hybrid inverter + 15 kWh lithium battery. Backup and solar options.</span></span>
+            </span>
+            <span className="inline-flex items-center gap-2 pl-10 text-sm font-semibold text-blue md:pl-0">Compare packages <ChevronRight className="h-4 w-4" aria-hidden="true" /></span>
+          </Link>
           <HorizontalDragCarousel
             aria-label="Product categories"
             className="-mx-4 px-4 md:-mx-6 md:px-6"
@@ -447,7 +453,7 @@ export function ProductsScreen() {
 
           {error ? (
             <div className="mt-10 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              Unable to load products from Sanity right now. Please try again.
+              Unable to load products right now. Please try again.
             </div>
           ) : null}
 

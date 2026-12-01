@@ -2,24 +2,24 @@ import { Seo } from "@/components/Seo";
 import { Screen } from "@/components/ui/Screen";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/seo/config";
 import {
-  CoreCapabilitiesSection,
+  BusinessDivisionsSection,
   FeaturedProjectsSection,
   HeroSection,
   SpecializedSolutionsSection,
-  TrustStrip,
-  TrustedBySection,
-} from "@/features/home/home-sections";
+  ProductCatalogueSection,
+  HomeEnquirySection,
+} from "@/features/home/corporate-home";
 
 export function HomeScreen() {
   return (
     <Screen>
-      <Seo title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} isHome />
+      <Seo title={DEFAULT_TITLE} description={DEFAULT_DESCRIPTION} ogImage="/projects/bat-smart-boiler.webp" isHome />
       <HeroSection />
-      <TrustStrip />
-      <CoreCapabilitiesSection />
-      <SpecializedSolutionsSection />
+      <BusinessDivisionsSection />
+      <ProductCatalogueSection />
       <FeaturedProjectsSection />
-      <TrustedBySection />
+      <SpecializedSolutionsSection />
+      <HomeEnquirySection />
     </Screen>
   );
 }
