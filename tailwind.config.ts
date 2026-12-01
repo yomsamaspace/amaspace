@@ -5,13 +5,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#0C2340", light: "#1A3A5C" },
-        orange: { DEFAULT: "#E8620A", hover: "#C9540A" },
+        navy: { DEFAULT: "#071B36", light: "#1A3A5C" },
+        orange: { DEFAULT: "#0757CE", hover: "#0346AC" },
         blue: { DEFAULT: "#1156CC", light: "#EEF4FF" },
         fire: "#D93025",
       },
       fontFamily: {
-        heading: ["Montserrat", "sans-serif"],
+        heading: ["Inter", "sans-serif"],
         body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },

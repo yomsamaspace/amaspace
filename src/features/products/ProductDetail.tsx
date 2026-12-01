@@ -104,9 +104,8 @@ type ProductCard = {
   imageUrl?: string | null;
 };
 
-function placeholderImage(seed: string) {
-  const s = encodeURIComponent(seed.slice(0, 48));
-  return `https://picsum.photos/seed/${s}/960/720`;
+function placeholderImage() {
+  return "/product-image-placeholder.svg";
 }
 
 function formatFileSize(bytes: number | null | undefined): string {
@@ -199,11 +198,11 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
     };
     push(product.productImage);
     (product.productImages ?? []).forEach((u) => push(u));
-    if (ordered.length === 0) push(placeholderImage(product._id));
+    if (ordered.length === 0) push(placeholderImage());
     return ordered;
   }, [product]);
 
-  const [heroSrc, setHeroSrc] = useState(() => galleryUrls[0] ?? placeholderImage(product._id));
+  const [heroSrc, setHeroSrc] = useState(() => galleryUrls[0] ?? placeholderImage());
 
   const related = useMemo(() => pickRelated(product), [product]);
 
@@ -213,7 +212,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
     product.badgeLabel?.trim() ||
     (product.category?.title ? product.category.title.toUpperCase() : "PRODUCT");
   const highlightsTitle =
-    product.detailHighlightsSectionTitle?.trim() || "Unmatched Technical Superiority";
+    product.detailHighlightsSectionTitle?.trim() || "Product highlights";
   const keyFeatures = (product.keyFeatures ?? []).map((s) => s.trim()).filter(Boolean);
   const specs = (product.specifications ?? [])
     .filter((r) => r.label?.trim() && r.value?.trim())
@@ -224,6 +223,13 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
 
   const seoDesc = truncateMeta(product.shortDescription ?? product.title);
 
+  const productQuoteSearch = {
+    type: "products" as const,
+    product: product.title,
+    sku: product.productCode || undefined,
+    category: product.category?.title || undefined,
+  };
+
   const jumpClass =
     "inline-flex items-center gap-1.5 rounded-pill border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-sm transition hover:border-orange/40 hover:text-orange";
 
@@ -232,42 +238,28 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
       <Seo title={product.title} description={seoDesc} pathname={`/products/${categorySlug}/${productSlug}`} />
 
       <div className="relative">
-        {/* Hero atmosphere */}
-        <div className="relative overflow-hidden bg-navy pb-20 pt-4 text-white md:pb-24 md:pt-6">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_-10%,rgba(17,86,204,0.45),transparent_58%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.08] via-transparent to-navy"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,0.4)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.4)_1px,transparent_1px)] [background-size:56px_56px]"
-            aria-hidden
-          />
-
-          <div className="container-site relative z-10">
-            <nav className="text-xs text-white/55 md:text-sm" aria-label="Breadcrumb">
+        <div className="border-b border-slate-200 bg-white pb-10 pt-7 text-navy md:pb-12 md:pt-10">
+          <div className="container-site">
+            <nav className="text-xs text-slate-500 md:text-sm" aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
-                  <Link to="/" className="transition hover:text-white">
+                  <Link to="/" className="transition hover:text-blue">
                     Home
                   </Link>
                 </li>
-                <li className="text-white/25" aria-hidden>
+                <li className="text-slate-300" aria-hidden>
                   <ChevronRight className="inline h-3.5 w-3.5" />
                 </li>
                 <li>
-                  <Link to="/products" className="transition hover:text-white">
+                  <Link to="/products" className="transition hover:text-blue">
                     Products
                   </Link>
                 </li>
-                <li className="text-white/25" aria-hidden>
+                <li className="text-slate-300" aria-hidden>
                   <ChevronRight className="inline h-3.5 w-3.5" />
                 </li>
-                <li className="text-white/85">{product.category?.title ?? "Category"}</li>
-                <li className="text-white/25" aria-hidden>
+                <li className="text-slate-600">{product.category?.title ?? "Category"}</li>
+                <li className="text-slate-300" aria-hidden>
                   <ChevronRight className="inline h-3.5 w-3.5" />
                 </li>
                 <li className="font-semibold text-orange">{product.title}</li>
@@ -276,16 +268,16 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
 
             <div className="mt-8 max-w-3xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-orange">Product catalogue</p>
-              <h1 className="mt-2 font-heading text-2xl font-extrabold leading-tight text-white md:text-4xl lg:text-[2.65rem]">
+              <h1 className="mt-2 font-heading text-2xl font-semibold leading-tight text-navy md:text-4xl lg:text-[2.65rem]">
                 {product.title}
               </h1>
               {product.category?.parent?.title ? (
-                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-white/60">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-white/90">
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-slate-100 px-2 py-0.5 text-xs font-medium text-navy">
                     <Layers className="h-3.5 w-3.5 opacity-80" aria-hidden />
                     {product.category.parent.title}
                   </span>
-                  <ChevronRight className="h-3.5 w-3.5 text-white/35" aria-hidden />
+                  <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden />
                   <span>{product.category.title}</span>
                 </p>
               ) : null}
@@ -293,24 +285,22 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
           </div>
         </div>
 
-        {/* Overlapping product shell */}
-        <div className="container-site relative z-10 -mt-14 md:-mt-20">
+        <div className="container-site py-8 md:py-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_24px_80px_rgba(12,35,64,0.12)] md:p-8 lg:p-10"
+            className="border border-slate-200 bg-white p-5 md:p-8 lg:p-10"
           >
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
               {/* Gallery */}
               <div className="lg:col-span-6">
-                <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-slate-100/80 shadow-inner">
+                <div className="relative overflow-hidden border border-slate-200 bg-slate-50">
                   <span
                     className={`absolute left-4 top-4 z-10 max-w-[min(100%-2rem,280px)] truncate rounded-pill px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide shadow-md ${categoryBadgeClass(product.category?.color)}`}
                   >
                     {badge}
                   </span>
-                  <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(circle_at_30%_20%,rgba(17,86,204,0.12),transparent_45%)]" />
                   <div className="relative flex aspect-[5/4] items-center justify-center p-8 md:p-12">
                     <img
                       src={heroSrc}
@@ -360,7 +350,6 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-slate-500">
-                    <span className="rounded-md bg-slate-100 px-2.5 py-1 text-slate-700">ISO 9001 quality</span>
                     <span className="rounded-md bg-slate-100 px-2.5 py-1 text-slate-700">Project quotations</span>
                     <span className="rounded-md bg-slate-100 px-2.5 py-1 text-slate-700">Engineering support</span>
                   </div>
@@ -404,6 +393,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Link
                       to="/request-quote"
+                      search={productQuoteSearch}
                       className="cta-glow-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange px-6 py-3.5 text-sm font-semibold text-white hover:bg-orange-hover sm:flex-none"
                     >
                       Request a quote
@@ -421,6 +411,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
                     ) : (
                       <Link
                         to="/request-quote"
+                        search={{ ...productQuoteSearch, type: "both" }}
                         className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-navy transition hover:border-navy/20 hover:bg-slate-50 sm:flex-none"
                       >
                         Book installation
@@ -531,8 +522,8 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
                   ) : null}
                   {!product.technicalLeadNote?.trim() && !product.specificationsIntro?.trim() ? (
                     <p className="text-sm leading-relaxed text-slate-600">
-                      Pair this table with your drawings and panel schedules. Optional lead notes can sit alongside the
-                      grid when you need consultant-facing commentary.
+                      Review these specifications against your project requirements. Contact our team for compatibility
+                      and product-selection support.
                     </p>
                   ) : null}
                 </div>
@@ -562,11 +553,11 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
               <ClipboardList className="mx-auto h-10 w-10 text-slate-300" aria-hidden />
               <h2 className="mt-4 font-heading text-xl font-bold text-navy md:text-2xl">Technical specifications</h2>
               <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
-                There isn&apos;t a published parameter table for this SKU yet. Request a quote and our engineers will
-                share cutsheets, approvals context, and compatibility notes for your package.
+                Request the current product datasheet and confirm specifications and compatibility with our team.
               </p>
               <Link
                 to="/request-quote"
+                search={productQuoteSearch}
                 className="cta-glow-primary mt-6 inline-flex items-center gap-2 rounded-xl bg-orange px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-hover"
               >
                 Request datasheet pack
@@ -585,7 +576,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
           <div className="container-site">
             <div className="mx-auto max-w-3xl">
               <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card md:p-10">
-                <SectionTitle kicker="Deep dive" title="Product description" />
+                <SectionTitle kicker="Overview" title="Product description" />
                 <div className="mt-8 border-l-4 border-orange pl-5 md:pl-6">
                   <PortableText value={product.fullDescription!} components={ptComponents} />
                 </div>
@@ -602,9 +593,9 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
         <div className="container-site">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
             <SectionTitle
-              kicker="Assets"
+              kicker="Downloads"
               title="Technical documentation"
-              sub="Datasheets, IOMs, and PDFs you publish for this SKU are listed here for engineers and consultants."
+              sub="View available product datasheets and installation documents, or ask our team for the current versions."
             />
             {docRows.length > 0 ? (
               <div className="grid w-full max-w-2xl flex-1 gap-4 sm:grid-cols-2">
@@ -634,8 +625,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
             ) : (
               <div className="flex-1 rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-sm md:max-w-md md:p-8">
                 <p className="text-sm leading-relaxed text-slate-600">
-                  No files are linked for this product in the CMS yet. Ask us for the latest revision-controlled PDFs for
-                  your discipline—fire, electrical, or MEP coordination.
+                  Contact our team for the current product datasheet and installation documentation.
                 </p>
                 <Link
                   to="/contact"
@@ -654,16 +644,16 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
         <section className="border-t border-slate-200/80 bg-white py-16 md:py-20">
           <div className="container-site">
             <SectionTitle
-              kicker="Also specified"
-              title="Similar protective systems"
-              sub="Curated in Sanity—or auto-suggested from the same sub-category."
+              kicker="Explore the catalogue"
+              title="Related products"
+              sub="Explore related equipment and components for your project."
             />
             <HorizontalDragCarousel
               aria-label="Similar products"
               className="mt-12 -mx-4 px-4 md:-mx-6 md:px-6"
             >
               {related.map((p, i) => {
-                const thumb = p.imageUrl?.trim() ?? placeholderImage(p._id);
+                const thumb = p.imageUrl?.trim() || placeholderImage();
                 const code = p.productCode?.trim();
                 return (
                   <HorizontalDragCarouselSlide key={p._id}>
@@ -731,6 +721,7 @@ function ProductDetailBody({ product, categorySlug, productSlug }: BodyProps) {
               <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row md:w-auto">
                 <Link
                   to="/request-quote"
+                  search={{ ...productQuoteSearch, type: "both" }}
                   className="cta-glow-primary inline-flex items-center justify-center gap-2 rounded-xl bg-orange px-7 py-3.5 text-sm font-semibold text-white hover:bg-orange-hover"
                 >
                   Consult our specialists

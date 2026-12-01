@@ -21,6 +21,7 @@ import { Route as ServicesIndexRouteImport } from "./routes/services.index"
 import { Route as ProductsIndexRouteImport } from "./routes/products.index"
 import { Route as SpecializationsSlugRouteImport } from "./routes/specializations.$slug"
 import { Route as ServicesServiceSlugRouteImport } from "./routes/services.$serviceSlug"
+import { Route as ProductsPowerSolutionsRouteImport } from "./routes/products.power-solutions"
 import { Route as ProductsCategorySlugRouteImport } from "./routes/products.$categorySlug"
 import { Route as ProductsCategorySlugIndexRouteImport } from "./routes/products.$categorySlug.index"
 import { Route as ProductsCategorySlugProductSlugRouteImport } from "./routes/products.$categorySlug.$productSlug"
@@ -85,6 +86,11 @@ const ServicesServiceSlugRoute = ServicesServiceSlugRouteImport.update({
   path: "/$serviceSlug",
   getParentRoute: () => ServicesRoute,
 } as any)
+const ProductsPowerSolutionsRoute = ProductsPowerSolutionsRouteImport.update({
+  id: "/power-solutions",
+  path: "/power-solutions",
+  getParentRoute: () => ProductsRoute,
+} as any)
 const ProductsCategorySlugRoute = ProductsCategorySlugRouteImport.update({
   id: "/$categorySlug",
   path: "/$categorySlug",
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   "/services": typeof ServicesRouteWithChildren
   "/specializations": typeof SpecializationsRouteWithChildren
   "/products/$categorySlug": typeof ProductsCategorySlugRouteWithChildren
+  "/products/power-solutions": typeof ProductsPowerSolutionsRoute
   "/services/$serviceSlug": typeof ServicesServiceSlugRoute
   "/specializations/$slug": typeof SpecializationsSlugRoute
   "/products/": typeof ProductsIndexRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   "/projects": typeof ProjectsRoute
   "/request-quote": typeof RequestQuoteRoute
   "/specializations": typeof SpecializationsRouteWithChildren
+  "/products/power-solutions": typeof ProductsPowerSolutionsRoute
   "/services/$serviceSlug": typeof ServicesServiceSlugRoute
   "/specializations/$slug": typeof SpecializationsSlugRoute
   "/products": typeof ProductsIndexRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   "/services": typeof ServicesRouteWithChildren
   "/specializations": typeof SpecializationsRouteWithChildren
   "/products/$categorySlug": typeof ProductsCategorySlugRouteWithChildren
+  "/products/power-solutions": typeof ProductsPowerSolutionsRoute
   "/services/$serviceSlug": typeof ServicesServiceSlugRoute
   "/specializations/$slug": typeof SpecializationsSlugRoute
   "/products/": typeof ProductsIndexRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | "/services"
     | "/specializations"
     | "/products/$categorySlug"
+    | "/products/power-solutions"
     | "/services/$serviceSlug"
     | "/specializations/$slug"
     | "/products/"
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | "/projects"
     | "/request-quote"
     | "/specializations"
+    | "/products/power-solutions"
     | "/services/$serviceSlug"
     | "/specializations/$slug"
     | "/products"
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | "/services"
     | "/specializations"
     | "/products/$categorySlug"
+    | "/products/power-solutions"
     | "/services/$serviceSlug"
     | "/specializations/$slug"
     | "/products/"
@@ -300,6 +312,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof ServicesServiceSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
+    "/products/power-solutions": {
+      id: "/products/power-solutions"
+      path: "/power-solutions"
+      fullPath: "/products/power-solutions"
+      preLoaderRoute: typeof ProductsPowerSolutionsRouteImport
+      parentRoute: typeof ProductsRoute
+    }
     "/products/$categorySlug": {
       id: "/products/$categorySlug"
       path: "/$categorySlug"
@@ -339,11 +358,13 @@ const ProductsCategorySlugRouteWithChildren =
 
 interface ProductsRouteChildren {
   ProductsCategorySlugRoute: typeof ProductsCategorySlugRouteWithChildren
+  ProductsPowerSolutionsRoute: typeof ProductsPowerSolutionsRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 const ProductsRouteChildren: ProductsRouteChildren = {
   ProductsCategorySlugRoute: ProductsCategorySlugRouteWithChildren,
+  ProductsPowerSolutionsRoute: ProductsPowerSolutionsRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }
 
